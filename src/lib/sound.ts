@@ -57,5 +57,11 @@ export const sounds = {
       { freq: 523, start: 0, duration: 0.14 },
       { freq: 392, start: 0.14, duration: 0.24 },
     ]),
+      levelUp: () =>
+    playNotes([
+      { freq: 523, start: 0, duration: 0.1 },
+      { freq: 659, start: 0.1, duration: 0.1 },
+      { freq: 784, start: 0.2, duration: 0.22 },
+    ]),
   on: () => playNotes([{ freq: 880, start: 0, duration: 0.1 }]),
 };

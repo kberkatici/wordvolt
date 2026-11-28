@@ -19,29 +19,39 @@ export type AnswerResult = {
 };
 
 type Props = {
+  level: Level; // merdivenin şu anki seviyesi
   onAnswer: (result: AnswerResult) => number; // kazanılan puanı döndürür
   onFeedbackDone: () => void;
 };
 
-function newRound(excludeId?: string): Round {
-  const question = pickQuestion(excludeId);
+function newRound(
+  level: Level,
+  seen: Set<string>,
+  excludeId?: string
+): Round {
+  const question = pickQuestion(level, seen, excludeId);
+  seen.add(question.id);
   return { question, options: buildOptions(question) };
 }
 
-export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
+export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
   const [round, setRound] = useState<Round | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [earned, setEarned] = useState(0);
 
   const shownAt = useRef(0);
-  const doneRef = useRef(onFeedbackDone);
+  const seenRef = useRef<Set<string>>(new Set());
 
+  // Zamanlayıcı çalışırken en güncel değerleri okumak için
+  const doneRef = useRef(onFeedbackDone);
+  const levelRef = useRef(level);
   useEffect(() => {
     doneRef.current = onFeedbackDone;
+    levelRef.current = level;
   });
 
   useEffect(() => {
-    setRound(newRound());
+    setRound(newRound(levelRef.current, seenRef.current));
   }, []);
 
   // Yeni soru ekrana gelince süre ölçümünü başlat
@@ -57,7 +67,7 @@ export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
         : GAME_CONFIG.round.feedbackWrongMs;
     const id = setTimeout(() => {
       doneRef.current();
-      setRound((prev) => newRound(prev?.question.id));
+      setRound(newRound(levelRef.current, seenRef.current, round.question.id));
       setPicked(null);
     }, delay);
     return () => clearTimeout(id);

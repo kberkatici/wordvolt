@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GAME_CONFIG, type Level } from "@/config/game";
+import { initialLadder, nextLadder } from "@/lib/ladder";
 import { calculatePoints, comboMultiplier } from "@/lib/scoring";
 import { sounds } from "@/lib/sound";
 import { useSound } from "@/hooks/useSound";
@@ -31,6 +32,7 @@ export function GameScreen() {
   const [lives, setLives] = useState<number>(totalLives);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
+  const [ladder, setLadder] = useState(initialLadder);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
@@ -40,6 +42,7 @@ export function GameScreen() {
   const [endAt, setEndAt] = useState<number | null>(null);
   const [endReason, setEndReason] = useState<EndReason>(null);
   const ended = endReason !== null;
+  const level: Level = GAME_CONFIG.levels[ladder.levelIndex];
   const lowTime = timeLeft <= lowTimeSeconds;
   const comboVisible = combo >= 2;
 
@@ -63,11 +66,16 @@ export function GameScreen() {
   function handleAnswer({
     correct,
     answerMs,
-    level,
+    level: answeredLevel,
     id,
     word,
     tr,
   }: AnswerResult): number {
+    const nextState = nextLadder(ladder, correct);
+    setLadder(nextState);
+    // Hata ayıklamak için açabilirsin: console.log("ladder", nextState);
+    const leveledUp = nextState.levelIndex > ladder.levelIndex;
+
     if (!correct) {
       setLives((l) => Math.max(0, l - 1));
       setCombo(0);
@@ -78,19 +86,21 @@ export function GameScreen() {
       play(sounds.wrong);
       return 0;
     }
+
     const streak = combo + 1;
-    const points = calculatePoints({ level, streak, answerMs });
+    const points = calculatePoints({ level: answeredLevel, streak, answerMs });
     setCombo(streak);
     setBestCombo((b) => Math.max(b, streak));
     setCorrectCount((n) => n + 1);
     setBestLevel((cur) =>
       cur === null ||
-      GAME_CONFIG.levels.indexOf(level) > GAME_CONFIG.levels.indexOf(cur)
-        ? level
+      GAME_CONFIG.levels.indexOf(answeredLevel) >
+        GAME_CONFIG.levels.indexOf(cur)
+        ? answeredLevel
         : cur
     );
     setScore((s) => s + points);
-    play(() => sounds.correct(streak));
+    play(() => (leveledUp ? sounds.levelUp() : sounds.correct(streak)));
     return points;
   }
 
@@ -105,6 +115,7 @@ export function GameScreen() {
     setLives(totalLives);
     setScore(0);
     setCombo(0);
+    setLadder(initialLadder());
     setCorrectCount(0);
     setWrongCount(0);
     setBestCombo(0);
@@ -136,8 +147,12 @@ export function GameScreen() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-3.5 px-5 py-5">
       <header className="flex h-11 items-center gap-2.5">
         <Lives remaining={lives} total={totalLives} />
-        <div className="ml-auto rounded-full bg-brand px-3 py-1.5 text-base font-extrabold text-white">
-          A2
+        <div
+          key={level}
+          aria-label={`Seviye ${level}`}
+          className="ml-auto rounded-full bg-brand px-3 py-1.5 text-base font-extrabold text-white anim-pop"
+        >
+          {level}
         </div>
         <p className="min-w-[70px] text-right text-[26px] font-black tabular-nums">
           {score.toLocaleString("tr-TR")}
@@ -181,7 +196,11 @@ export function GameScreen() {
         </p>
       </div>
 
-      <GameBoard onAnswer={handleAnswer} onFeedbackDone={handleFeedbackDone} />
+      <GameBoard
+        level={level}
+        onAnswer={handleAnswer}
+        onFeedbackDone={handleFeedbackDone}
+      />
 
       <footer className="mt-auto flex h-11 items-center gap-2.5">
         <DailyPlays remaining={2} total={3} label="Günlük hak" />
