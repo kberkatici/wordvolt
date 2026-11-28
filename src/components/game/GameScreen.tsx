@@ -14,6 +14,8 @@ import { RoundSummary, type Mistake } from "./RoundSummary";
 
 type EndReason = "time" | "lives" | null;
 
+const LEVEL_NOTE_MS = 1600;
+
 function formatTime(totalSeconds: number) {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -25,6 +27,7 @@ export function GameScreen() {
     lives: totalLives,
     durationSeconds,
     lowTimeSeconds,
+    warmupQuestions,
   } = GAME_CONFIG.round;
 
   const { enabled: soundOn, toggle: toggleSound, play } = useSound();
@@ -33,6 +36,7 @@ export function GameScreen() {
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [ladder, setLadder] = useState(initialLadder);
+  const [levelNote, setLevelNote] = useState<string | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
@@ -63,6 +67,13 @@ export function GameScreen() {
     return () => clearInterval(id);
   }, [endAt, ended, play]);
 
+  // Seviye mesajını kısa süre sonra kaldır
+  useEffect(() => {
+    if (levelNote === null) return;
+    const id = setTimeout(() => setLevelNote(null), LEVEL_NOTE_MS);
+    return () => clearTimeout(id);
+  }, [levelNote]);
+
   function handleAnswer({
     correct,
     answerMs,
@@ -71,10 +82,17 @@ export function GameScreen() {
     word,
     tr,
   }: AnswerResult): number {
-    const nextState = nextLadder(ladder, correct);
+    // Isınma: ilk sorularda seviye atlanmaz (doğrular yine de sayılır)
+    const warmupDone = correctCount + wrongCount >= warmupQuestions;
+    const nextState = nextLadder(ladder, correct, warmupDone);
     setLadder(nextState);
     // Hata ayıklamak için açabilirsin: console.log("ladder", nextState);
+
     const leveledUp = nextState.levelIndex > ladder.levelIndex;
+    const leveledDown = nextState.levelIndex < ladder.levelIndex;
+    const newLevel = GAME_CONFIG.levels[nextState.levelIndex];
+    if (leveledUp) setLevelNote(`Seviye atladın: ${newLevel}`);
+    if (leveledDown) setLevelNote(`Biraz daha kolay: ${newLevel}`);
 
     if (!correct) {
       setLives((l) => Math.max(0, l - 1));
@@ -116,6 +134,7 @@ export function GameScreen() {
     setScore(0);
     setCombo(0);
     setLadder(initialLadder());
+    setLevelNote(null);
     setCorrectCount(0);
     setWrongCount(0);
     setBestCombo(0);
@@ -184,17 +203,29 @@ export function GameScreen() {
         </p>
       </div>
 
-      <div className="flex justify-center">
-        <p
-          key={combo}
-          aria-hidden={!comboVisible}
-          className={`rounded-full bg-volt px-4 py-1.5 text-base font-black text-volt-ink anim-pop ${
-            comboVisible ? "" : "invisible"
-          }`}
-        >
-          Kombo ×{comboMultiplier(combo)}
-        </p>
+      <div className="flex h-9 items-center justify-center">
+        {levelNote ? (
+          <p
+            aria-hidden="true"
+            className="rounded-full bg-ink px-4 py-1.5 text-base font-extrabold text-white anim-pop"
+          >
+            {levelNote}
+          </p>
+        ) : (
+          <p
+            key={combo}
+            aria-hidden={!comboVisible}
+            className={`rounded-full bg-volt px-4 py-1.5 text-base font-black text-volt-ink anim-pop ${
+              comboVisible ? "" : "invisible"
+            }`}
+          >
+            Kombo ×{comboMultiplier(combo)}
+          </p>
+        )}
       </div>
+      <p role="status" className="sr-only">
+        {levelNote}
+      </p>
 
       <GameBoard
         level={level}

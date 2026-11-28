@@ -10,13 +10,21 @@ export function initialLadder(): LadderState {
   return { levelIndex: 0, correctRun: 0, wrongRun: 0 };
 }
 
-export function nextLadder(state: LadderState, correct: boolean): LadderState {
+/**
+ * allowLevelUp = false iken (ısınma sırasında) seviye atlanmaz,
+ * ama art arda doğru sayısı birikmeye devam eder.
+ */
+export function nextLadder(
+  state: LadderState,
+  correct: boolean,
+  allowLevelUp = true
+): LadderState {
   const { levelUpAfterCorrect, levelDownAfterWrong } = GAME_CONFIG.difficulty;
   const maxIndex = GAME_CONFIG.levels.length - 1;
 
   if (correct) {
     const run = state.correctRun + 1;
-    if (run >= levelUpAfterCorrect) {
+    if (run >= levelUpAfterCorrect && allowLevelUp) {
       return {
         levelIndex: Math.min(state.levelIndex + 1, maxIndex),
         correctRun: 0,
