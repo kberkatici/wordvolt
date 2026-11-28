@@ -6,6 +6,7 @@ export const GAME_CONFIG = {
     feedbackCorrectMs: 1000,
     feedbackWrongMs: 2000,
     lowTimeSeconds: 10,
+    repeatAfterQuestions: 3,
   },
   difficulty: {
     levelUpAfterCorrect: 3,

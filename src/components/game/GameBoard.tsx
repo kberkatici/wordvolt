@@ -7,7 +7,8 @@ import { buildOptions, pickQuestion } from "@/lib/game";
 import { CheckIcon, CloseIcon } from "../icons";
 import { OptionButton } from "./OptionButton";
 
-type Round = { question: Question; options: string[] };
+type Round = { question: Question; options: string[]; isRepeat: boolean };
+type QueueItem = { question: Question; dueAt: number };
 
 export type AnswerResult = {
   correct: boolean;
@@ -24,14 +25,34 @@ type Props = {
   onFeedbackDone: () => void;
 };
 
-function newRound(
-  level: Level,
-  seen: Set<string>,
-  excludeId?: string
-): Round {
+type NextRoundInput = {
+  level: Level;
+  seen: Set<string>;
+  queue: QueueItem[];
+  answered: number;
+  excludeId?: string;
+};
+
+// Önce zamanı gelmiş bir tekrar var mı bakar, yoksa seviyeye uygun yeni soru seçer
+function nextRound({
+  level,
+  seen,
+  queue,
+  answered,
+  excludeId,
+}: NextRoundInput): Round {
+  const dueIndex = queue.findIndex((item) => answered >= item.dueAt);
+  if (dueIndex !== -1) {
+    const [item] = queue.splice(dueIndex, 1);
+    return {
+      question: item.question,
+      options: buildOptions(item.question),
+      isRepeat: true,
+    };
+  }
   const question = pickQuestion(level, seen, excludeId);
   seen.add(question.id);
-  return { question, options: buildOptions(question) };
+  return { question, options: buildOptions(question), isRepeat: false };
 }
 
 export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
@@ -41,6 +62,8 @@ export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
 
   const shownAt = useRef(0);
   const seenRef = useRef<Set<string>>(new Set());
+  const queueRef = useRef<QueueItem[]>([]);
+  const answeredRef = useRef(0);
 
   // Zamanlayıcı çalışırken en güncel değerleri okumak için
   const doneRef = useRef(onFeedbackDone);
@@ -51,7 +74,14 @@ export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
   });
 
   useEffect(() => {
-    setRound(newRound(levelRef.current, seenRef.current));
+    setRound(
+      nextRound({
+        level: levelRef.current,
+        seen: seenRef.current,
+        queue: queueRef.current,
+        answered: answeredRef.current,
+      })
+    );
   }, []);
 
   // Yeni soru ekrana gelince süre ölçümünü başlat
@@ -67,7 +97,15 @@ export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
         : GAME_CONFIG.round.feedbackWrongMs;
     const id = setTimeout(() => {
       doneRef.current();
-      setRound(newRound(levelRef.current, seenRef.current, round.question.id));
+      setRound(
+        nextRound({
+          level: levelRef.current,
+          seen: seenRef.current,
+          queue: queueRef.current,
+          answered: answeredRef.current,
+          excludeId: round.question.id,
+        })
+      );
       setPicked(null);
     }, delay);
     return () => clearTimeout(id);
@@ -88,8 +126,19 @@ export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
 
   function handlePick(option: string) {
     if (answered) return;
+    const correct = option === question.word;
+
+    answeredRef.current += 1;
+    if (!correct) {
+      // Yanlış soru, birkaç soru sonra tekrar sorulmak üzere kuyruğa girer
+      queueRef.current.push({
+        question,
+        dueAt: answeredRef.current + GAME_CONFIG.round.repeatAfterQuestions,
+      });
+    }
+
     const points = onAnswer({
-      correct: option === question.word,
+      correct,
       answerMs: Date.now() - shownAt.current,
       level: question.level,
       id: question.id,
@@ -103,7 +152,13 @@ export function GameBoard({ level, onAnswer, onFeedbackDone }: Props) {
   return (
     <>
       <section className="flex flex-col items-center gap-1 rounded-[28px] border-2 border-line-soft bg-white p-5">
-        <p className="text-base font-bold text-body">İngilizcesi hangisi?</p>
+        <p
+          className={`text-base font-bold ${
+            round.isRepeat ? "text-brand" : "text-body"
+          }`}
+        >
+          {round.isRepeat ? "Bir daha deneyelim!" : "İngilizcesi hangisi?"}
+        </p>
         {question.media.emoji && (
           <p aria-hidden="true" className="text-[96px] leading-[1.1]">
             {question.media.emoji}
