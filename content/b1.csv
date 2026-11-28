@@ -1,0 +1,41 @@
+word,tr,topic,emoji,d1,d2,d3,source
+accommodation,konaklama,travel,🏨,itinerary,reservation,excursion,draft
+currency,para birimi,travel,💱,exchange,receipt,discount,draft
+customs,gümrük,travel,🛂,border,embassy,terminal,draft
+itinerary,seyahat planı,travel,🗺️,brochure,souvenir,landmark,draft
+souvenir,hediyelik eşya,travel,🗿,luggage,postcard,guidebook,draft
+forecast,tahmin,weather,🌦️,drought,climate,atmosphere,draft
+drought,kuraklık,weather,🏜️,flood,blizzard,avalanche,draft
+humid,nemli,weather,💧,breezy,chilly,frosty,draft
+breeze,esinti,weather,🍃,hurricane,thunderstorm,tornado,draft
+flood,sel,weather,🌊,heatwave,hailstorm,mist,draft
+appliance,ev aleti,home,🔌,furniture,utensil,ornament,draft
+basement,bodrum katı,home,🏚️,attic,chimney,corridor,draft
+landlord,ev sahibi,home,🔑,tenant,neighbor,carpenter,draft
+renovate,yenilemek,home,🔨,decorate,assemble,maintain,draft
+utensil,mutfak gereci,home,🥄,appliance,container,ingredient,draft
+commute,işe gidip gelmek,transport,🚆,pedestrian,intersection,congestion,draft
+pedestrian,yaya,transport,🚶,passenger,commuter,motorist,draft
+congestion,trafik sıkışıklığı,transport,🚗,detour,highway,roundabout,draft
+intersection,kavşak,transport,🚦,overpass,tunnel,pavement,draft
+vehicle,taşıt,transport,🚐,carriage,ferry,aircraft,draft
+monument,anıt,places,🗽,cathedral,gallery,harbor,draft
+suburb,banliyö,places,🏡,downtown,district,village,draft
+harbor,liman,places,⚓,canal,island,peninsula,draft
+gallery,sanat galerisi,places,🖼️,auditorium,observatory,pavilion,draft
+warehouse,depo,places,📦,factory,workshop,laboratory,draft
+ambitious,hırslı,adjectives,,reliable,stubborn,modest,draft
+reliable,güvenilir,adjectives,,anxious,jealous,clumsy,draft
+stubborn,inatçı,adjectives,,patient,cheerful,flexible,draft
+anxious,endişeli,adjectives,,grateful,curious,enthusiastic,draft
+essential,gerekli,adjectives,,temporary,optional,ordinary,draft
+beverage,içecek,food,🥤,dessert,appetizer,seasoning,draft
+nutrition,beslenme,food,🥦,appetite,digestion,calorie,draft
+recipe,yemek tarifi,food,📖,portion,flavor,texture,draft
+vegetarian,vejetaryen,food,🥗,organic,frozen,raw,draft
+appetite,iştah,food,🍽️,craving,thirst,allergy,draft
+symptom,belirti,health,🩺,treatment,diagnosis,recovery,draft
+treatment,tedavi,health,🩹,prescription,surgery,infection,draft
+allergy,alerji,health,🤧,injury,migraine,insomnia,draft
+injury,yaralanma,health,🩼,bruise,sprain,fracture,draft
+recovery,iyileşme,health,💪,exhaustion,stress,wellness,draft

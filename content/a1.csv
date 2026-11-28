@@ -1,0 +1,41 @@
+word,tr,topic,emoji,d1,d2,d3,source
+cat,kedi,animals,🐱,dog,bird,fish,draft
+dog,köpek,animals,🐶,cat,horse,cow,draft
+bird,kuş,animals,🐦,dog,fish,cow,draft
+fish,balık,animals,🐟,cat,bird,frog,draft
+horse,at,animals,🐴,cow,duck,cat,draft
+cow,inek,animals,🐮,horse,duck,rabbit,draft
+duck,ördek,animals,🦆,cat,horse,fish,draft
+rabbit,tavşan,animals,🐰,dog,duck,cow,draft
+apple,elma,food,🍎,banana,orange,grape,draft
+banana,muz,food,🍌,apple,lemon,grape,draft
+water,su,food,💧,milk,juice,tea,draft
+milk,süt,food,🥛,water,juice,tea,draft
+bread,ekmek,food,🍞,cheese,egg,rice,draft
+egg,yumurta,food,🥚,bread,cheese,rice,draft
+cheese,peynir,food,🧀,bread,egg,rice,draft
+juice,meyve suyu,food,🧃,water,milk,tea,draft
+red,kırmızı,colours,🔴,blue,green,white,draft
+blue,mavi,colours,🔵,red,yellow,black,draft
+green,yeşil,colours,🟢,red,yellow,white,draft
+yellow,sarı,colours,🟡,blue,green,black,draft
+mother,anne,family,,father,sister,brother,draft
+father,baba,family,,mother,sister,brother,draft
+sister,kız kardeş,family,,brother,mother,father,draft
+brother,erkek kardeş,family,,sister,mother,father,draft
+eye,göz,body,👁️,nose,ear,mouth,draft
+nose,burun,body,👃,eye,ear,mouth,draft
+ear,kulak,body,👂,eye,nose,hand,draft
+hand,el,body,✋,foot,head,leg,draft
+book,kitap,school,📖,bag,pen,chair,draft
+bag,çanta,school,🎒,book,chair,door,draft
+school,okul,school,🏫,house,shop,park,draft
+teacher,öğretmen,school,,friend,boy,girl,draft
+house,ev,home,🏠,school,shop,park,draft
+door,kapı,home,🚪,window,bed,chair,draft
+bed,yatak,home,🛏️,chair,door,window,draft
+window,pencere,home,,door,bed,table,draft
+sun,güneş,nature,☀️,moon,star,cloud,draft
+tree,ağaç,nature,🌳,flower,moon,sun,draft
+flower,çiçek,nature,🌸,tree,sun,moon,draft
+moon,ay,nature,🌙,sun,star,cloud,draft

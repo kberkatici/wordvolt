@@ -1,0 +1,41 @@
+word,tr,topic,emoji,d1,d2,d3,source
+airport,havalimanı,travel,✈️,station,harbor,platform,draft
+passenger,yolcu,travel,🧳,pilot,captain,driver,draft
+luggage,bagaj,travel,🎒,ticket,passport,currency,draft
+departure,kalkış,travel,🛫,arrival,delay,boarding,draft
+destination,varış noktası,travel,📍,journey,border,route,draft
+weather,hava durumu,weather,⛅,season,climate,temperature,draft
+forecast,hava tahmini,weather,📡,storm,breeze,thunder,draft
+freezing,dondurucu,weather,🥶,boiling,humid,mild,draft
+lightning,şimşek,weather,⚡,rainbow,fog,hail,draft
+cloudy,bulutlu,weather,☁️,sunny,windy,rainy,draft
+furniture,mobilya,home,🛋️,curtain,carpet,appliance,draft
+balcony,balkon,home,🪟,basement,attic,garage,draft
+cupboard,dolap,home,🚪,drawer,shelf,mirror,draft
+blanket,battaniye,home,🛏️,pillow,sheet,towel,draft
+neighbor,komşu,home,🏘️,guest,tenant,landlord,draft
+traffic,trafik,transport,🚦,highway,crosswalk,roundabout,draft
+subway,metro,transport,🚇,tram,ferry,scooter,draft
+helmet,kask,transport,🪖,seatbelt,wheel,mirror,draft
+journey,yolculuk,transport,🛣️,accident,speed,engine,draft
+mechanic,tamirci,transport,🔧,engineer,architect,plumber,draft
+pharmacy,eczane,places,💊,bakery,butcher,grocer,draft
+museum,müze,places,🏛️,stadium,theater,cinema,draft
+square,meydan,places,⛲,bridge,alley,avenue,draft
+mosque,cami,places,🕌,castle,palace,temple,draft
+factory,fabrika,places,🏭,office,warehouse,market,draft
+generous,cömert,adjectives,,selfish,greedy,stingy,draft
+crowded,kalabalık,adjectives,,empty,quiet,peaceful,draft
+expensive,pahalı,adjectives,,affordable,free,valuable,draft
+polite,kibar,adjectives,,rude,shy,nervous,draft
+nervous,gergin,adjectives,,calm,confident,relaxed,draft
+strawberry,çilek,food,🍓,cherry,raspberry,blueberry,draft
+cucumber,salatalık,food,🥒,carrot,pepper,onion,draft
+dessert,tatlı,food,🍰,starter,beverage,snack,draft
+ingredient,malzeme,food,🥗,recipe,flavor,portion,draft
+pepper,biber,food,🌶️,salt,sugar,vinegar,draft
+headache,baş ağrısı,health,🤕,toothache,fever,cough,draft
+medicine,ilaç,health,💉,bandage,vitamin,symptom,draft
+dentist,diş hekimi,health,🦷,surgeon,nurse,patient,draft
+exercise,egzersiz,health,🏃,diet,rest,habit,draft
+healthy,sağlıklı,health,🍏,tired,weak,dizzy,draft

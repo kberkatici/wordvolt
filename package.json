@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "check:questions": "node scripts/check-questions.mjs"
-  },
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint",
+  "check:questions": "node scripts/check-questions.mjs",
+  "build:questions": "node scripts/build-questions.mjs",
+  "questions": "npm run build:questions && npm run check:questions"
+},
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
