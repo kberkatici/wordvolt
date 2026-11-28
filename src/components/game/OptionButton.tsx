@@ -11,8 +11,8 @@ type Props = {
 
 const STYLES: Record<State, string> = {
   idle: "border-line bg-white text-ink",
-  correct: "border-correct bg-correct text-white",
-  wrong: "border-wrong bg-wrong text-white",
+  correct: "border-correct bg-correct text-white anim-pop",
+  wrong: "border-wrong bg-wrong text-white anim-shake",
 };
 
 export function OptionButton({

@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { GAME_CONFIG } from "@/config/game";
 import { calculatePoints, comboMultiplier } from "@/lib/scoring";
+import { sounds } from "@/lib/sound";
+import { useSound } from "@/hooks/useSound";
 import { DailyPlays } from "@/components/DailyPlays";
-import { SpeakerIcon } from "@/components/icons";
+import { SpeakerIcon, SpeakerOffIcon } from "@/components/icons";
 import { GameBoard, type AnswerResult } from "./GameBoard";
 import { Lives } from "./Lives";
 
@@ -22,6 +24,8 @@ export function GameScreen() {
     durationSeconds,
     lowTimeSeconds,
   } = GAME_CONFIG.round;
+
+  const { enabled: soundOn, toggle: toggleSound, play } = useSound();
 
   const [lives, setLives] = useState<number>(totalLives);
   const [score, setScore] = useState(0);
@@ -42,26 +46,34 @@ export function GameScreen() {
     const id = setInterval(() => {
       const remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
       setTimeLeft(remaining);
-      if (remaining === 0) setEndReason("time");
+      if (remaining === 0) {
+        setEndReason("time");
+        play(sounds.end);
+      }
     }, 250);
     return () => clearInterval(id);
-  }, [endAt, ended]);
+  }, [endAt, ended, play]);
 
   function handleAnswer({ correct, answerMs, level }: AnswerResult): number {
     if (!correct) {
       setLives((l) => Math.max(0, l - 1));
       setCombo(0);
+      play(sounds.wrong);
       return 0;
     }
     const streak = combo + 1;
     const points = calculatePoints({ level, streak, answerMs });
     setCombo(streak);
     setScore((s) => s + points);
+    play(() => sounds.correct(streak));
     return points;
   }
 
   function handleFeedbackDone() {
-    if (lives <= 0) setEndReason("lives");
+    if (lives <= 0) {
+      setEndReason("lives");
+      play(sounds.end);
+    }
   }
 
   function restart() {
@@ -112,8 +124,9 @@ export function GameScreen() {
 
       <div className="flex justify-center">
         <p
+          key={combo}
           aria-hidden={!comboVisible}
-          className={`rounded-full bg-volt px-4 py-1.5 text-base font-black text-volt-ink ${
+          className={`rounded-full bg-volt px-4 py-1.5 text-base font-black text-volt-ink anim-pop ${
             comboVisible ? "" : "invisible"
           }`}
         >
@@ -149,10 +162,11 @@ export function GameScreen() {
         <DailyPlays remaining={2} total={3} label="Günlük hak" />
         <button
           type="button"
-          aria-label="Sesi kapat"
+          onClick={toggleSound}
+          aria-label={soundOn ? "Sesi kapat" : "Sesi aç"}
           className="ml-auto flex h-11 w-11 items-center justify-center rounded-full border-2 border-line bg-white text-ink"
         >
-          <SpeakerIcon />
+          {soundOn ? <SpeakerIcon /> : <SpeakerOffIcon />}
         </button>
       </footer>
     </main>
