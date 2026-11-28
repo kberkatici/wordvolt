@@ -13,6 +13,9 @@ export type AnswerResult = {
   correct: boolean;
   answerMs: number;
   level: Level;
+  id: string;
+  word: string;
+  tr: string;
 };
 
 type Props = {
@@ -79,6 +82,9 @@ export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
       correct: option === question.word,
       answerMs: Date.now() - shownAt.current,
       level: question.level,
+      id: question.id,
+      word: question.word,
+      tr: question.tr,
     });
     setEarned(points);
     setPicked(option);

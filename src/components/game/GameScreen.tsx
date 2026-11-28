@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GAME_CONFIG } from "@/config/game";
+import { GAME_CONFIG, type Level } from "@/config/game";
 import { calculatePoints, comboMultiplier } from "@/lib/scoring";
 import { sounds } from "@/lib/sound";
 import { useSound } from "@/hooks/useSound";
@@ -9,6 +9,7 @@ import { DailyPlays } from "@/components/DailyPlays";
 import { SpeakerIcon, SpeakerOffIcon } from "@/components/icons";
 import { GameBoard, type AnswerResult } from "./GameBoard";
 import { Lives } from "./Lives";
+import { RoundSummary, type Mistake } from "./RoundSummary";
 
 type EndReason = "time" | "lives" | null;
 
@@ -30,6 +31,11 @@ export function GameScreen() {
   const [lives, setLives] = useState<number>(totalLives);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [wrongCount, setWrongCount] = useState(0);
+  const [bestCombo, setBestCombo] = useState(0);
+  const [bestLevel, setBestLevel] = useState<Level | null>(null);
+  const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [timeLeft, setTimeLeft] = useState<number>(durationSeconds);
   const [endAt, setEndAt] = useState<number | null>(null);
   const [endReason, setEndReason] = useState<EndReason>(null);
@@ -54,16 +60,35 @@ export function GameScreen() {
     return () => clearInterval(id);
   }, [endAt, ended, play]);
 
-  function handleAnswer({ correct, answerMs, level }: AnswerResult): number {
+  function handleAnswer({
+    correct,
+    answerMs,
+    level,
+    id,
+    word,
+    tr,
+  }: AnswerResult): number {
     if (!correct) {
       setLives((l) => Math.max(0, l - 1));
       setCombo(0);
+      setWrongCount((n) => n + 1);
+      setMistakes((prev) =>
+        prev.some((m) => m.id === id) ? prev : [...prev, { id, word, tr }]
+      );
       play(sounds.wrong);
       return 0;
     }
     const streak = combo + 1;
     const points = calculatePoints({ level, streak, answerMs });
     setCombo(streak);
+    setBestCombo((b) => Math.max(b, streak));
+    setCorrectCount((n) => n + 1);
+    setBestLevel((cur) =>
+      cur === null ||
+      GAME_CONFIG.levels.indexOf(level) > GAME_CONFIG.levels.indexOf(cur)
+        ? level
+        : cur
+    );
     setScore((s) => s + points);
     play(() => sounds.correct(streak));
     return points;
@@ -80,9 +105,31 @@ export function GameScreen() {
     setLives(totalLives);
     setScore(0);
     setCombo(0);
+    setCorrectCount(0);
+    setWrongCount(0);
+    setBestCombo(0);
+    setBestLevel(null);
+    setMistakes([]);
     setTimeLeft(durationSeconds);
     setEndAt(Date.now() + durationSeconds * 1000);
     setEndReason(null);
+  }
+
+  if (endReason !== null) {
+    return (
+      <RoundSummary
+        reason={endReason}
+        score={score}
+        correctCount={correctCount}
+        wrongCount={wrongCount}
+        bestLevel={bestLevel}
+        bestCombo={bestCombo}
+        mistakes={mistakes}
+        playsLeft={1}
+        playsTotal={GAME_CONFIG.plays.guestDaily}
+        onRestart={restart}
+      />
+    );
   }
 
   return (
@@ -134,29 +181,7 @@ export function GameScreen() {
         </p>
       </div>
 
-      {ended ? (
-        <section className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-          <p className="text-3xl font-black">
-            {endReason === "time" ? "Süre doldu!" : "Canların bitti!"}
-          </p>
-          <p className="text-base font-bold text-body">Skorun</p>
-          <p className="text-5xl font-black text-brand tabular-nums">
-            {score.toLocaleString("tr-TR")}
-          </p>
-          <p className="text-base font-semibold text-body">
-            Geçici ekran: asıl tur sonu ekranı Gün 21&apos;de gelecek.
-          </p>
-          <button
-            type="button"
-            onClick={restart}
-            className="h-[60px] w-full rounded-[20px] bg-brand text-[22px] font-black text-white"
-          >
-            Tekrar oyna
-          </button>
-        </section>
-      ) : (
-        <GameBoard onAnswer={handleAnswer} onFeedbackDone={handleFeedbackDone} />
-      )}
+      <GameBoard onAnswer={handleAnswer} onFeedbackDone={handleFeedbackDone} />
 
       <footer className="mt-auto flex h-11 items-center gap-2.5">
         <DailyPlays remaining={2} total={3} label="Günlük hak" />
