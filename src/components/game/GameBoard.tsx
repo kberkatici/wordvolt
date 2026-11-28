@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GAME_CONFIG } from "@/config/game";
+import { GAME_CONFIG, type Level } from "@/config/game";
 import type { Question } from "@/types/question";
 import { buildOptions, pickQuestion } from "@/lib/game";
 import { CheckIcon, CloseIcon } from "../icons";
@@ -9,8 +9,14 @@ import { OptionButton } from "./OptionButton";
 
 type Round = { question: Question; options: string[] };
 
+export type AnswerResult = {
+  correct: boolean;
+  answerMs: number;
+  level: Level;
+};
+
 type Props = {
-  onAnswer: (correct: boolean) => void;
+  onAnswer: (result: AnswerResult) => number; // kazanılan puanı döndürür
   onFeedbackDone: () => void;
 };
 
@@ -22,10 +28,11 @@ function newRound(excludeId?: string): Round {
 export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
   const [round, setRound] = useState<Round | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const [earned, setEarned] = useState(0);
 
-  // Üst bileşen her yeniden çizildiğinde zamanlayıcının sıfırlanmaması için
-  // en güncel fonksiyonu bir "ref" içinde tutuyoruz.
+  const shownAt = useRef(0);
   const doneRef = useRef(onFeedbackDone);
+
   useEffect(() => {
     doneRef.current = onFeedbackDone;
   });
@@ -33,6 +40,11 @@ export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
   useEffect(() => {
     setRound(newRound());
   }, []);
+
+  // Yeni soru ekrana gelince süre ölçümünü başlat
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [round]);
 
   useEffect(() => {
     if (picked === null || !round) return;
@@ -63,8 +75,13 @@ export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
 
   function handlePick(option: string) {
     if (answered) return;
+    const points = onAnswer({
+      correct: option === question.word,
+      answerMs: Date.now() - shownAt.current,
+      level: question.level,
+    });
+    setEarned(points);
     setPicked(option);
-    onAnswer(option === question.word);
   }
 
   return (
@@ -88,7 +105,7 @@ export function GameBoard({ onAnswer, onFeedbackDone }: Props) {
         {answered && isCorrect && (
           <>
             <CheckIcon />
-            Doğru!
+            Doğru! +{earned.toLocaleString("tr-TR")} puan
           </>
         )}
         {answered && !isCorrect && (

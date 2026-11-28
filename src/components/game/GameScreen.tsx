@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { GAME_CONFIG } from "@/config/game";
+import { calculatePoints, comboMultiplier } from "@/lib/scoring";
 import { DailyPlays } from "@/components/DailyPlays";
 import { SpeakerIcon } from "@/components/icons";
-import { GameBoard } from "./GameBoard";
+import { GameBoard, type AnswerResult } from "./GameBoard";
 import { Lives } from "./Lives";
 
 type EndReason = "time" | "lives" | null;
@@ -23,18 +24,19 @@ export function GameScreen() {
   } = GAME_CONFIG.round;
 
   const [lives, setLives] = useState<number>(totalLives);
+  const [score, setScore] = useState(0);
+  const [combo, setCombo] = useState(0);
   const [timeLeft, setTimeLeft] = useState<number>(durationSeconds);
   const [endAt, setEndAt] = useState<number | null>(null);
   const [endReason, setEndReason] = useState<EndReason>(null);
   const ended = endReason !== null;
   const lowTime = timeLeft <= lowTimeSeconds;
+  const comboVisible = combo >= 2;
 
-  // Sayacı sayfa açılınca başlat
   useEffect(() => {
     setEndAt(Date.now() + durationSeconds * 1000);
   }, [durationSeconds]);
 
-  // Bitiş saatine göre kalan süreyi hesapla
   useEffect(() => {
     if (endAt === null || ended) return;
     const id = setInterval(() => {
@@ -45,8 +47,17 @@ export function GameScreen() {
     return () => clearInterval(id);
   }, [endAt, ended]);
 
-  function handleAnswer(correct: boolean) {
-    if (!correct) setLives((l) => Math.max(0, l - 1));
+  function handleAnswer({ correct, answerMs, level }: AnswerResult): number {
+    if (!correct) {
+      setLives((l) => Math.max(0, l - 1));
+      setCombo(0);
+      return 0;
+    }
+    const streak = combo + 1;
+    const points = calculatePoints({ level, streak, answerMs });
+    setCombo(streak);
+    setScore((s) => s + points);
+    return points;
   }
 
   function handleFeedbackDone() {
@@ -55,6 +66,8 @@ export function GameScreen() {
 
   function restart() {
     setLives(totalLives);
+    setScore(0);
+    setCombo(0);
     setTimeLeft(durationSeconds);
     setEndAt(Date.now() + durationSeconds * 1000);
     setEndReason(null);
@@ -67,7 +80,9 @@ export function GameScreen() {
         <div className="ml-auto rounded-full bg-brand px-3 py-1.5 text-base font-extrabold text-white">
           A2
         </div>
-        <p className="min-w-[70px] text-right text-[26px] font-black">1.240</p>
+        <p className="min-w-[70px] text-right text-[26px] font-black tabular-nums">
+          {score.toLocaleString("tr-TR")}
+        </p>
       </header>
 
       <div className="flex items-center gap-2.5">
@@ -96,8 +111,13 @@ export function GameScreen() {
       </div>
 
       <div className="flex justify-center">
-        <p className="rounded-full bg-volt px-4 py-1.5 text-base font-black text-volt-ink">
-          Kombo ×3
+        <p
+          aria-hidden={!comboVisible}
+          className={`rounded-full bg-volt px-4 py-1.5 text-base font-black text-volt-ink ${
+            comboVisible ? "" : "invisible"
+          }`}
+        >
+          Kombo ×{comboMultiplier(combo)}
         </p>
       </div>
 
@@ -105,6 +125,10 @@ export function GameScreen() {
         <section className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <p className="text-3xl font-black">
             {endReason === "time" ? "Süre doldu!" : "Canların bitti!"}
+          </p>
+          <p className="text-base font-bold text-body">Skorun</p>
+          <p className="text-5xl font-black text-brand tabular-nums">
+            {score.toLocaleString("tr-TR")}
           </p>
           <p className="text-base font-semibold text-body">
             Geçici ekran: asıl tur sonu ekranı Gün 21&apos;de gelecek.
