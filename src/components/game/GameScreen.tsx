@@ -74,7 +74,7 @@ export function GameScreen() {
     return () => clearTimeout(id);
   }, [levelNote]);
 
-  function handleAnswer({
+    function handleAnswer({
     correct,
     answerMs,
     level: answeredLevel,
@@ -99,11 +99,18 @@ export function GameScreen() {
       setCombo(0);
       setWrongCount((n) => n + 1);
       setMistakes((prev) =>
-        prev.some((m) => m.id === id) ? prev : [...prev, { id, word, tr }]
+        prev.some((m) => m.id === id)
+          ? prev.map((m) => (m.id === id ? { ...m, learned: false } : m))
+          : [...prev, { id, word, tr, learned: false }]
       );
       play(sounds.wrong);
       return 0;
     }
+
+    // Daha önce yanlış yapılmış bir kelimeyi şimdi bildiyse "öğrenildi" say
+    setMistakes((prev) =>
+      prev.map((m) => (m.id === id ? { ...m, learned: true } : m))
+    );
 
     const streak = combo + 1;
     const points = calculatePoints({ level: answeredLevel, streak, answerMs });

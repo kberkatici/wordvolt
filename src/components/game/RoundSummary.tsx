@@ -2,9 +2,15 @@
 
 import { useState } from "react";
 import { DailyPlays } from "@/components/DailyPlays";
+import { CheckIcon } from "@/components/icons";
 import type { Level } from "@/config/game";
 
-export type Mistake = { id: string; word: string; tr: string };
+export type Mistake = {
+  id: string;
+  word: string;
+  tr: string;
+  learned: boolean; // tekrarda doğru bilindi mi
+};
 
 type Props = {
   reason: "time" | "lives";
@@ -35,6 +41,11 @@ export function RoundSummary({
 }: Props) {
   const [shareNote, setShareNote] = useState("");
   const scoreText = score.toLocaleString("tr-TR");
+
+  // Bilinmeyenler üstte, tekrarda düzeltilenler altta
+  const pending = mistakes.filter((m) => !m.learned);
+  const fixed = mistakes.filter((m) => m.learned);
+  const ordered = [...pending, ...fixed];
 
   async function handleShare() {
     const text = `WordVolt'ta ${scoreText} puan yaptım! Sen de dene:`;
@@ -91,22 +102,35 @@ export function RoundSummary({
       </div>
 
       <section className="rounded-[24px] border-2 border-line-soft bg-white p-[18px]">
-        <h2 className="mb-2.5 text-lg font-extrabold">Tekrar edelim</h2>
+        <h2 className="text-lg font-extrabold">Tekrar edelim</h2>
+        {fixed.length > 0 && (
+          <p className="mt-0.5 text-sm font-bold text-correct">
+            Tekrarda düzelttiklerin: {fixed.length} / {mistakes.length}
+          </p>
+        )}
         {mistakes.length === 0 ? (
-          <p className="text-base font-semibold text-body">
+          <p className="mt-2.5 text-base font-semibold text-body">
             Hiç yanlışın yok, harikasın!
           </p>
         ) : (
-          <ul className="flex flex-col gap-2.5">
-            {mistakes.slice(0, MAX_LISTED).map((m) => (
-              <li key={m.id} className="flex items-center justify-between">
+          <ul className="mt-2.5 flex flex-col gap-2.5">
+            {ordered.slice(0, MAX_LISTED).map((m) => (
+              <li key={m.id} className="flex items-center gap-2">
                 <span className="text-lg font-extrabold">{m.word}</span>
-                <span className="text-base font-semibold text-body">{m.tr}</span>
+                {m.learned && (
+                  <span className="flex items-center gap-1 text-sm font-bold text-correct">
+                    <CheckIcon size={16} />
+                    Öğrendin
+                  </span>
+                )}
+                <span className="ml-auto text-base font-semibold text-body">
+                  {m.tr}
+                </span>
               </li>
             ))}
-            {mistakes.length > MAX_LISTED && (
+            {ordered.length > MAX_LISTED && (
               <li className="text-sm font-bold text-muted">
-                +{mistakes.length - MAX_LISTED} kelime daha
+                +{ordered.length - MAX_LISTED} kelime daha
               </li>
             )}
           </ul>
@@ -136,7 +160,10 @@ export function RoundSummary({
         >
           Skor kartını paylaş
         </button>
-        <p role="status" className="min-h-5 text-center text-sm font-bold text-correct">
+        <p
+          role="status"
+          className="min-h-5 text-center text-sm font-bold text-correct"
+        >
           {shareNote}
         </p>
       </div>
