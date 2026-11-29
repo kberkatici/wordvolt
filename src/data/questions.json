@@ -34,8 +34,8 @@
     },
     "distractors": [
       "cat",
-      "horse",
-      "cow"
+      "bird",
+      "fish"
     ],
     "source": "draft"
   },
@@ -94,8 +94,8 @@
     },
     "distractors": [
       "cow",
-      "duck",
-      "cat"
+      "sheep",
+      "pig"
     ],
     "source": "draft"
   },
@@ -160,6 +160,86 @@
     "source": "draft"
   },
   {
+    "id": "a1-lion",
+    "type": "choice",
+    "word": "lion",
+    "tr": "aslan",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "animals",
+    "media": {
+      "emoji": "🦁",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "tiger",
+      "bear",
+      "elephant"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-monkey",
+    "type": "choice",
+    "word": "monkey",
+    "tr": "maymun",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "animals",
+    "media": {
+      "emoji": "🐒",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "rabbit",
+      "mouse",
+      "snake"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-butterfly",
+    "type": "choice",
+    "word": "butterfly",
+    "tr": "kelebek",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "animals",
+    "media": {
+      "emoji": "🦋",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bee",
+      "spider",
+      "ant"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-elephant",
+    "type": "choice",
+    "word": "elephant",
+    "tr": "fil",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "animals",
+    "media": {
+      "emoji": "🐘",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "lion",
+      "tiger",
+      "bear"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a1-apple",
     "type": "choice",
     "word": "apple",
@@ -213,9 +293,9 @@
       "audio": null
     },
     "distractors": [
-      "milk",
-      "juice",
-      "tea"
+      "tea",
+      "coffee",
+      "juice"
     ],
     "source": "draft"
   },
@@ -254,8 +334,8 @@
     },
     "distractors": [
       "cheese",
-      "egg",
-      "rice"
+      "milk",
+      "egg"
     ],
     "source": "draft"
   },
@@ -320,13 +400,93 @@
     "source": "draft"
   },
   {
+    "id": "a1-chicken",
+    "type": "choice",
+    "word": "chicken",
+    "tr": "tavuk",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🍗",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "fish",
+      "meat",
+      "rice"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-potato",
+    "type": "choice",
+    "word": "potato",
+    "tr": "patates",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🥔",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "tomato",
+      "carrot",
+      "lemon"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-tomato",
+    "type": "choice",
+    "word": "tomato",
+    "tr": "domates",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🍅",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "potato",
+      "carrot",
+      "onion"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-cake",
+    "type": "choice",
+    "word": "cake",
+    "tr": "pasta",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🎂",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "cookie",
+      "ice cream",
+      "chocolate"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a1-red",
     "type": "choice",
     "word": "red",
     "tr": "kırmızı",
     "level": "A1",
     "skill": "vocabulary",
-    "topic": "colours",
+    "topic": "colors",
     "media": {
       "emoji": "🔴",
       "image": null,
@@ -335,7 +495,7 @@
     "distractors": [
       "blue",
       "green",
-      "white"
+      "yellow"
     ],
     "source": "draft"
   },
@@ -346,7 +506,7 @@
     "tr": "mavi",
     "level": "A1",
     "skill": "vocabulary",
-    "topic": "colours",
+    "topic": "colors",
     "media": {
       "emoji": "🔵",
       "image": null,
@@ -366,7 +526,7 @@
     "tr": "yeşil",
     "level": "A1",
     "skill": "vocabulary",
-    "topic": "colours",
+    "topic": "colors",
     "media": {
       "emoji": "🟢",
       "image": null,
@@ -386,7 +546,7 @@
     "tr": "sarı",
     "level": "A1",
     "skill": "vocabulary",
-    "topic": "colours",
+    "topic": "colors",
     "media": {
       "emoji": "🟡",
       "image": null,
@@ -400,6 +560,66 @@
     "source": "draft"
   },
   {
+    "id": "a1-black",
+    "type": "choice",
+    "word": "black",
+    "tr": "siyah",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "colors",
+    "media": {
+      "emoji": "⚫",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "white",
+      "grey",
+      "brown"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-orange",
+    "type": "choice",
+    "word": "orange",
+    "tr": "turuncu",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "colors",
+    "media": {
+      "emoji": "🟠",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "pink",
+      "purple",
+      "gold"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-white",
+    "type": "choice",
+    "word": "white",
+    "tr": "beyaz",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "colors",
+    "media": {
+      "emoji": "⚪",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "black",
+      "grey",
+      "pink"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a1-mother",
     "type": "choice",
     "word": "mother",
@@ -408,7 +628,7 @@
     "skill": "vocabulary",
     "topic": "family",
     "media": {
-      "emoji": null,
+      "emoji": "👩",
       "image": null,
       "audio": null
     },
@@ -428,7 +648,7 @@
     "skill": "vocabulary",
     "topic": "family",
     "media": {
-      "emoji": null,
+      "emoji": "👨",
       "image": null,
       "audio": null
     },
@@ -448,7 +668,7 @@
     "skill": "vocabulary",
     "topic": "family",
     "media": {
-      "emoji": null,
+      "emoji": "👧",
       "image": null,
       "audio": null
     },
@@ -468,7 +688,7 @@
     "skill": "vocabulary",
     "topic": "family",
     "media": {
-      "emoji": null,
+      "emoji": "👦",
       "image": null,
       "audio": null
     },
@@ -476,6 +696,86 @@
       "sister",
       "mother",
       "father"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-baby",
+    "type": "choice",
+    "word": "baby",
+    "tr": "bebek",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "family",
+    "media": {
+      "emoji": "👶",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "child",
+      "parent",
+      "uncle"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-friend",
+    "type": "choice",
+    "word": "friend",
+    "tr": "arkadaş",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "family",
+    "media": {
+      "emoji": "🤝",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "teacher",
+      "student",
+      "neighbor"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-grandfather",
+    "type": "choice",
+    "word": "grandfather",
+    "tr": "dede",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "family",
+    "media": {
+      "emoji": "👴",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "grandmother",
+      "aunt",
+      "cousin"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-husband",
+    "type": "choice",
+    "word": "husband",
+    "tr": "koca",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "family",
+    "media": {
+      "emoji": "🤵",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "wife",
+      "son",
+      "daughter"
     ],
     "source": "draft"
   },
@@ -493,8 +793,8 @@
       "audio": null
     },
     "distractors": [
-      "nose",
       "ear",
+      "nose",
       "mouth"
     ],
     "source": "draft"
@@ -555,7 +855,67 @@
     "distractors": [
       "foot",
       "head",
-      "leg"
+      "arm"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-hair",
+    "type": "choice",
+    "word": "hair",
+    "tr": "saç",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "body",
+    "media": {
+      "emoji": "💇",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "face",
+      "leg",
+      "back"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-mouth",
+    "type": "choice",
+    "word": "mouth",
+    "tr": "ağız",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "body",
+    "media": {
+      "emoji": "👄",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "eye",
+      "nose",
+      "ear"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-foot",
+    "type": "choice",
+    "word": "foot",
+    "tr": "ayak",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "body",
+    "media": {
+      "emoji": "🦶",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "hand",
+      "head",
+      "arm"
     ],
     "source": "draft"
   },
@@ -573,9 +933,9 @@
       "audio": null
     },
     "distractors": [
-      "bag",
       "pen",
-      "chair"
+      "pencil",
+      "bag"
     ],
     "source": "draft"
   },
@@ -628,14 +988,74 @@
     "skill": "vocabulary",
     "topic": "school",
     "media": {
-      "emoji": null,
+      "emoji": "👩‍🏫",
       "image": null,
       "audio": null
     },
     "distractors": [
-      "friend",
-      "boy",
-      "girl"
+      "doctor",
+      "driver",
+      "cook"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-desk",
+    "type": "choice",
+    "word": "desk",
+    "tr": "sıra",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "school",
+    "media": {
+      "emoji": "🪑",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "board",
+      "paper",
+      "ruler"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-pencil",
+    "type": "choice",
+    "word": "pencil",
+    "tr": "kurşun kalem",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "school",
+    "media": {
+      "emoji": "✏️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "pen",
+      "eraser",
+      "ruler"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-student",
+    "type": "choice",
+    "word": "student",
+    "tr": "öğrenci",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "school",
+    "media": {
+      "emoji": "🧑‍🎓",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "teacher",
+      "doctor",
+      "pilot"
     ],
     "source": "draft"
   },
@@ -674,8 +1094,8 @@
     },
     "distractors": [
       "window",
-      "bed",
-      "chair"
+      "wall",
+      "floor"
     ],
     "source": "draft"
   },
@@ -694,8 +1114,8 @@
     },
     "distractors": [
       "chair",
-      "door",
-      "window"
+      "table",
+      "sofa"
     ],
     "source": "draft"
   },
@@ -708,7 +1128,7 @@
     "skill": "vocabulary",
     "topic": "home",
     "media": {
-      "emoji": null,
+      "emoji": "🪟",
       "image": null,
       "audio": null
     },
@@ -720,13 +1140,73 @@
     "source": "draft"
   },
   {
+    "id": "a1-key",
+    "type": "choice",
+    "word": "key",
+    "tr": "anahtar",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🔑",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "clock",
+      "lamp",
+      "box"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-chair",
+    "type": "choice",
+    "word": "chair",
+    "tr": "sandalye",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🪑",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "table",
+      "bed",
+      "sofa"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-clock",
+    "type": "choice",
+    "word": "clock",
+    "tr": "saat",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🕰️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "lamp",
+      "mirror",
+      "key"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a1-sun",
     "type": "choice",
     "word": "sun",
     "tr": "güneş",
     "level": "A1",
     "skill": "vocabulary",
-    "topic": "nature",
+    "topic": "weather",
     "media": {
       "emoji": "☀️",
       "image": null,
@@ -736,6 +1216,46 @@
       "moon",
       "star",
       "cloud"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-rain",
+    "type": "choice",
+    "word": "rain",
+    "tr": "yağmur",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "🌧️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "snow",
+      "wind",
+      "ice"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-snow",
+    "type": "choice",
+    "word": "snow",
+    "tr": "kar",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "❄️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "rain",
+      "wind",
+      "sun"
     ],
     "source": "draft"
   },
@@ -796,6 +1316,306 @@
       "sun",
       "star",
       "cloud"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-star",
+    "type": "choice",
+    "word": "star",
+    "tr": "yıldız",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "⭐",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "moon",
+      "sun",
+      "cloud"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-shirt",
+    "type": "choice",
+    "word": "shirt",
+    "tr": "gömlek",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👕",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "shoes",
+      "hat",
+      "dress"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-shoes",
+    "type": "choice",
+    "word": "shoes",
+    "tr": "ayakkabı",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👟",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "socks",
+      "coat",
+      "skirt"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-hat",
+    "type": "choice",
+    "word": "hat",
+    "tr": "şapka",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "🧢",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "gloves",
+      "scarf",
+      "belt"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-glasses",
+    "type": "choice",
+    "word": "glasses",
+    "tr": "gözlük",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👓",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "watch",
+      "bag",
+      "ring"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-dress",
+    "type": "choice",
+    "word": "dress",
+    "tr": "elbise",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👗",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "shirt",
+      "skirt",
+      "coat"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-car",
+    "type": "choice",
+    "word": "car",
+    "tr": "araba",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🚗",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bus",
+      "train",
+      "boat"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-plane",
+    "type": "choice",
+    "word": "plane",
+    "tr": "uçak",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "✈️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bike",
+      "taxi",
+      "ship"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-bus",
+    "type": "choice",
+    "word": "bus",
+    "tr": "otobüs",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🚌",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "car",
+      "train",
+      "bike"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-train",
+    "type": "choice",
+    "word": "train",
+    "tr": "tren",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🚆",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bus",
+      "plane",
+      "boat"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-hot",
+    "type": "choice",
+    "word": "hot",
+    "tr": "sıcak",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "cold",
+      "warm",
+      "cool"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-big",
+    "type": "choice",
+    "word": "big",
+    "tr": "büyük",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "small",
+      "long",
+      "short"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-happy",
+    "type": "choice",
+    "word": "happy",
+    "tr": "mutlu",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "sad",
+      "angry",
+      "tired"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-good",
+    "type": "choice",
+    "word": "good",
+    "tr": "iyi",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bad",
+      "new",
+      "old"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a1-fast",
+    "type": "choice",
+    "word": "fast",
+    "tr": "hızlı",
+    "level": "A1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "slow",
+      "early",
+      "late"
     ],
     "source": "draft"
   },
@@ -900,6 +1720,46 @@
     "source": "draft"
   },
   {
+    "id": "a2-suitcase",
+    "type": "choice",
+    "word": "suitcase",
+    "tr": "bavul",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "travel",
+    "media": {
+      "emoji": "🧳",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "backpack",
+      "wallet",
+      "umbrella"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-passport",
+    "type": "choice",
+    "word": "passport",
+    "tr": "pasaport",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "travel",
+    "media": {
+      "emoji": "🛂",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "ticket",
+      "postcard",
+      "brochure"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a2-weather",
     "type": "choice",
     "word": "weather",
@@ -996,6 +1856,66 @@
       "sunny",
       "windy",
       "rainy"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-foggy",
+    "type": "choice",
+    "word": "foggy",
+    "tr": "sisli",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "🌫️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "sunny",
+      "stormy",
+      "dry"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-thunder",
+    "type": "choice",
+    "word": "thunder",
+    "tr": "gök gürültüsü",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "⛈️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "lightning",
+      "rainbow",
+      "breeze"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-raincoat",
+    "type": "choice",
+    "word": "raincoat",
+    "tr": "yağmurluk",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "🧥",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "sweater",
+      "scarf",
+      "gloves"
     ],
     "source": "draft"
   },
@@ -1100,6 +2020,66 @@
     "source": "draft"
   },
   {
+    "id": "a2-staircase",
+    "type": "choice",
+    "word": "staircase",
+    "tr": "merdiven",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🪜",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "elevator",
+      "balcony",
+      "ceiling"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-curtain",
+    "type": "choice",
+    "word": "curtain",
+    "tr": "perde",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🪟",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "carpet",
+      "pillow",
+      "blanket"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-mirror",
+    "type": "choice",
+    "word": "mirror",
+    "tr": "ayna",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🪞",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "painting",
+      "clock",
+      "lamp"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a2-traffic",
     "type": "choice",
     "word": "traffic",
@@ -1196,6 +2176,66 @@
       "engineer",
       "architect",
       "plumber"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-roundabout",
+    "type": "choice",
+    "word": "roundabout",
+    "tr": "dönel kavşak",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🔄",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "crosswalk",
+      "highway",
+      "tunnel"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-ferry",
+    "type": "choice",
+    "word": "ferry",
+    "tr": "feribot",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "⛴️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "submarine",
+      "yacht",
+      "canoe"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-wheel",
+    "type": "choice",
+    "word": "wheel",
+    "tr": "tekerlek",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🛞",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "engine",
+      "brake",
+      "mirror"
     ],
     "source": "draft"
   },
@@ -1300,6 +2340,66 @@
     "source": "draft"
   },
   {
+    "id": "a2-bridge",
+    "type": "choice",
+    "word": "bridge",
+    "tr": "köprü",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "places",
+    "media": {
+      "emoji": "🌉",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "tunnel",
+      "tower",
+      "harbor"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-library",
+    "type": "choice",
+    "word": "library",
+    "tr": "kütüphane",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "places",
+    "media": {
+      "emoji": "📚",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bookstore",
+      "museum",
+      "cinema"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-bakery",
+    "type": "choice",
+    "word": "bakery",
+    "tr": "fırın",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "places",
+    "media": {
+      "emoji": "🥐",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "butcher",
+      "pharmacy",
+      "grocer"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a2-generous",
     "type": "choice",
     "word": "generous",
@@ -1396,6 +2496,86 @@
       "calm",
       "confident",
       "relaxed"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-honest",
+    "type": "choice",
+    "word": "honest",
+    "tr": "dürüst",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "brave",
+      "clever",
+      "patient"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-lazy",
+    "type": "choice",
+    "word": "lazy",
+    "tr": "tembel",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "busy",
+      "active",
+      "strict"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-heavy",
+    "type": "choice",
+    "word": "heavy",
+    "tr": "ağır",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "light",
+      "empty",
+      "narrow"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-quiet",
+    "type": "choice",
+    "word": "quiet",
+    "tr": "sessiz",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "noisy",
+      "crowded",
+      "lively"
     ],
     "source": "draft"
   },
@@ -1500,6 +2680,86 @@
     "source": "draft"
   },
   {
+    "id": "a2-breakfast",
+    "type": "choice",
+    "word": "breakfast",
+    "tr": "kahvaltı",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🍳",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "lunch",
+      "dinner",
+      "supper"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-mushroom",
+    "type": "choice",
+    "word": "mushroom",
+    "tr": "mantar",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🍄",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "onion",
+      "garlic",
+      "cabbage"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-pineapple",
+    "type": "choice",
+    "word": "pineapple",
+    "tr": "ananas",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🍍",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "peach",
+      "plum",
+      "apricot"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-honey",
+    "type": "choice",
+    "word": "honey",
+    "tr": "bal",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🍯",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "jam",
+      "butter",
+      "cream"
+    ],
+    "source": "draft"
+  },
+  {
     "id": "a2-headache",
     "type": "choice",
     "word": "headache",
@@ -1596,6 +2856,366 @@
       "tired",
       "weak",
       "dizzy"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-stomachache",
+    "type": "choice",
+    "word": "stomachache",
+    "tr": "karın ağrısı",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "health",
+    "media": {
+      "emoji": "🤢",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "headache",
+      "toothache",
+      "earache"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-fever",
+    "type": "choice",
+    "word": "fever",
+    "tr": "ateş",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "health",
+    "media": {
+      "emoji": "🤒",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "cough",
+      "sneeze",
+      "chill"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-nurse",
+    "type": "choice",
+    "word": "nurse",
+    "tr": "hemşire",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "health",
+    "media": {
+      "emoji": "👩‍⚕️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "doctor",
+      "dentist",
+      "chemist"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-journalist",
+    "type": "choice",
+    "word": "journalist",
+    "tr": "gazeteci",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "📰",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "photographer",
+      "author",
+      "editor"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-firefighter",
+    "type": "choice",
+    "word": "firefighter",
+    "tr": "itfaiyeci",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "🚒",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "police",
+      "soldier",
+      "guard"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-waiter",
+    "type": "choice",
+    "word": "waiter",
+    "tr": "garson",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "🍽️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "chef",
+      "cashier",
+      "manager"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-autumn",
+    "type": "choice",
+    "word": "autumn",
+    "tr": "sonbahar",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "🍂",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "spring",
+      "summer",
+      "winter"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-forest",
+    "type": "choice",
+    "word": "forest",
+    "tr": "orman",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "🌲",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "desert",
+      "island",
+      "valley"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-waterfall",
+    "type": "choice",
+    "word": "waterfall",
+    "tr": "şelale",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "🏞️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "river",
+      "lake",
+      "ocean"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-necklace",
+    "type": "choice",
+    "word": "necklace",
+    "tr": "kolye",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "📿",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "bracelet",
+      "earring",
+      "ring"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-trousers",
+    "type": "choice",
+    "word": "trousers",
+    "tr": "pantolon",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👖",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "shorts",
+      "skirt",
+      "jacket"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-sunglasses",
+    "type": "choice",
+    "word": "sunglasses",
+    "tr": "güneş gözlüğü",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "🕶️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "glasses",
+      "hat",
+      "belt"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-keyboard",
+    "type": "choice",
+    "word": "keyboard",
+    "tr": "klavye",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "technology",
+    "media": {
+      "emoji": "⌨️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "mouse",
+      "screen",
+      "printer"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-battery",
+    "type": "choice",
+    "word": "battery",
+    "tr": "pil",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "technology",
+    "media": {
+      "emoji": "🔋",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "charger",
+      "cable",
+      "speaker"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-envelope",
+    "type": "choice",
+    "word": "envelope",
+    "tr": "zarf",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "office",
+    "media": {
+      "emoji": "✉️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "stamp",
+      "folder",
+      "notebook"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-scissors",
+    "type": "choice",
+    "word": "scissors",
+    "tr": "makas",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "office",
+    "media": {
+      "emoji": "✂️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "stapler",
+      "ruler",
+      "eraser"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-champion",
+    "type": "choice",
+    "word": "champion",
+    "tr": "şampiyon",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "sports",
+    "media": {
+      "emoji": "🏆",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "referee",
+      "coach",
+      "athlete"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "a2-stadium",
+    "type": "choice",
+    "word": "stadium",
+    "tr": "stadyum",
+    "level": "A2",
+    "skill": "vocabulary",
+    "topic": "sports",
+    "media": {
+      "emoji": "🏟️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "gym",
+      "pool",
+      "court"
     ],
     "source": "draft"
   },
@@ -2396,6 +4016,826 @@
       "exhaustion",
       "stress",
       "wellness"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-embassy",
+    "type": "choice",
+    "word": "embassy",
+    "tr": "büyükelçilik",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "travel",
+    "media": {
+      "emoji": "🏛️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "consulate",
+      "customs",
+      "terminal"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-excursion",
+    "type": "choice",
+    "word": "excursion",
+    "tr": "gezi",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "travel",
+    "media": {
+      "emoji": "🚌",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "expedition",
+      "voyage",
+      "commute"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-brochure",
+    "type": "choice",
+    "word": "brochure",
+    "tr": "broşür",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "travel",
+    "media": {
+      "emoji": "📄",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "itinerary",
+      "receipt",
+      "passport"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-landmark",
+    "type": "choice",
+    "word": "landmark",
+    "tr": "simge yapı",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "places",
+    "media": {
+      "emoji": "🗼",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "monument",
+      "cathedral",
+      "fortress"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-peninsula",
+    "type": "choice",
+    "word": "peninsula",
+    "tr": "yarımada",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "places",
+    "media": {
+      "emoji": "🗺️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "island",
+      "archipelago",
+      "coastline"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-observatory",
+    "type": "choice",
+    "word": "observatory",
+    "tr": "gözlemevi",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "places",
+    "media": {
+      "emoji": "🔭",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "laboratory",
+      "planetarium",
+      "auditorium"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-attic",
+    "type": "choice",
+    "word": "attic",
+    "tr": "tavan arası",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🏠",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "basement",
+      "cellar",
+      "balcony"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-chimney",
+    "type": "choice",
+    "word": "chimney",
+    "tr": "baca",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🧱",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "roof",
+      "gutter",
+      "fence"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-corridor",
+    "type": "choice",
+    "word": "corridor",
+    "tr": "koridor",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "home",
+    "media": {
+      "emoji": "🚪",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "hallway",
+      "lobby",
+      "stairwell"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-blizzard",
+    "type": "choice",
+    "word": "blizzard",
+    "tr": "kar fırtınası",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "🌨️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "avalanche",
+      "hailstorm",
+      "drought"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-heatwave",
+    "type": "choice",
+    "word": "heatwave",
+    "tr": "sıcak hava dalgası",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "🥵",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "humidity",
+      "frost",
+      "breeze"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-atmosphere",
+    "type": "choice",
+    "word": "atmosphere",
+    "tr": "atmosfer",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "weather",
+    "media": {
+      "emoji": "🌍",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "climate",
+      "forecast",
+      "temperature"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-detour",
+    "type": "choice",
+    "word": "detour",
+    "tr": "alternatif yol",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "↪️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "intersection",
+      "overpass",
+      "roundabout"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-overpass",
+    "type": "choice",
+    "word": "overpass",
+    "tr": "üst geçit",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🌉",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "tunnel",
+      "pavement",
+      "crosswalk"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-aircraft",
+    "type": "choice",
+    "word": "aircraft",
+    "tr": "hava aracı",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "transport",
+    "media": {
+      "emoji": "🛩️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "helicopter",
+      "glider",
+      "spacecraft"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-modest",
+    "type": "choice",
+    "word": "modest",
+    "tr": "mütevazı",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "arrogant",
+      "ambitious",
+      "stubborn"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-clumsy",
+    "type": "choice",
+    "word": "clumsy",
+    "tr": "sakar",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "graceful",
+      "agile",
+      "careful"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-enthusiastic",
+    "type": "choice",
+    "word": "enthusiastic",
+    "tr": "hevesli",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "reluctant",
+      "indifferent",
+      "anxious"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-temporary",
+    "type": "choice",
+    "word": "temporary",
+    "tr": "geçici",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "adjectives",
+    "media": {
+      "emoji": null,
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "permanent",
+      "constant",
+      "eternal"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-appetizer",
+    "type": "choice",
+    "word": "appetizer",
+    "tr": "başlangıç yemeği",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🥗",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "dessert",
+      "beverage",
+      "main course"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-seasoning",
+    "type": "choice",
+    "word": "seasoning",
+    "tr": "baharatlama",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🧂",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "ingredient",
+      "flavoring",
+      "marinade"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-digestion",
+    "type": "choice",
+    "word": "digestion",
+    "tr": "sindirim",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "food",
+    "media": {
+      "emoji": "🩺",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "nutrition",
+      "appetite",
+      "metabolism"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-prescription",
+    "type": "choice",
+    "word": "prescription",
+    "tr": "reçete",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "health",
+    "media": {
+      "emoji": "📋",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "diagnosis",
+      "symptom",
+      "treatment"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-surgery",
+    "type": "choice",
+    "word": "surgery",
+    "tr": "ameliyat",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "health",
+    "media": {
+      "emoji": "🏥",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "therapy",
+      "injection",
+      "checkup"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-insomnia",
+    "type": "choice",
+    "word": "insomnia",
+    "tr": "uykusuzluk",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "health",
+    "media": {
+      "emoji": "🥱",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "fatigue",
+      "migraine",
+      "vertigo"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-architect",
+    "type": "choice",
+    "word": "architect",
+    "tr": "mimar",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "📐",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "engineer",
+      "contractor",
+      "surveyor"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-accountant",
+    "type": "choice",
+    "word": "accountant",
+    "tr": "muhasebeci",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "🧮",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "auditor",
+      "banker",
+      "economist"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-translator",
+    "type": "choice",
+    "word": "translator",
+    "tr": "çevirmen",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "🗣️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "interpreter",
+      "editor",
+      "publisher"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-glacier",
+    "type": "choice",
+    "word": "glacier",
+    "tr": "buzul",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "🧊",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "iceberg",
+      "volcano",
+      "canyon"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-canyon",
+    "type": "choice",
+    "word": "canyon",
+    "tr": "kanyon",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "🏜️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "valley",
+      "cliff",
+      "plateau"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-wildlife",
+    "type": "choice",
+    "word": "wildlife",
+    "tr": "yaban hayatı",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "nature",
+    "media": {
+      "emoji": "🦌",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "habitat",
+      "ecosystem",
+      "species"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-wardrobe",
+    "type": "choice",
+    "word": "wardrobe",
+    "tr": "gardırop",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👗",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "outfit",
+      "costume",
+      "uniform"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-accessory",
+    "type": "choice",
+    "word": "accessory",
+    "tr": "aksesuar",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "clothes",
+    "media": {
+      "emoji": "👜",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "garment",
+      "fabric",
+      "pattern"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-software",
+    "type": "choice",
+    "word": "software",
+    "tr": "yazılım",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "technology",
+    "media": {
+      "emoji": "💻",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "hardware",
+      "database",
+      "network"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-algorithm",
+    "type": "choice",
+    "word": "algorithm",
+    "tr": "algoritma",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "technology",
+    "media": {
+      "emoji": "⚙️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "variable",
+      "function",
+      "protocol"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-colleague",
+    "type": "choice",
+    "word": "colleague",
+    "tr": "iş arkadaşı",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "office",
+    "media": {
+      "emoji": "🤝",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "supervisor",
+      "client",
+      "intern"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-deadline",
+    "type": "choice",
+    "word": "deadline",
+    "tr": "son teslim tarihi",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "office",
+    "media": {
+      "emoji": "⏳",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "schedule",
+      "agenda",
+      "milestone"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-tournament",
+    "type": "choice",
+    "word": "tournament",
+    "tr": "turnuva",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "sports",
+    "media": {
+      "emoji": "🏅",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "championship",
+      "league",
+      "qualifier"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-spectator",
+    "type": "choice",
+    "word": "spectator",
+    "tr": "seyirci",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "sports",
+    "media": {
+      "emoji": "👏",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "commentator",
+      "sponsor",
+      "opponent"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-endurance",
+    "type": "choice",
+    "word": "endurance",
+    "tr": "dayanıklılık",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "sports",
+    "media": {
+      "emoji": "🏃‍♂️",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "flexibility",
+      "agility",
+      "strength"
+    ],
+    "source": "draft"
+  },
+  {
+    "id": "b1-volunteer",
+    "type": "choice",
+    "word": "volunteer",
+    "tr": "gönüllü",
+    "level": "B1",
+    "skill": "vocabulary",
+    "topic": "jobs",
+    "media": {
+      "emoji": "🙋",
+      "image": null,
+      "audio": null
+    },
+    "distractors": [
+      "intern",
+      "consultant",
+      "applicant"
     ],
     "source": "draft"
   }

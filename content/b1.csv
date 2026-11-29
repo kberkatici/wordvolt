@@ -39,3 +39,44 @@ treatment,tedavi,health,🩹,prescription,surgery,infection,draft
 allergy,alerji,health,🤧,injury,migraine,insomnia,draft
 injury,yaralanma,health,🩼,bruise,sprain,fracture,draft
 recovery,iyileşme,health,💪,exhaustion,stress,wellness,draft
+embassy,büyükelçilik,travel,🏛️,consulate,customs,terminal,draft
+excursion,gezi,travel,🚌,expedition,voyage,commute,draft
+brochure,broşür,travel,📄,itinerary,receipt,passport,draft
+landmark,simge yapı,places,🗼,monument,cathedral,fortress,draft
+peninsula,yarımada,places,🗺️,island,archipelago,coastline,draft
+observatory,gözlemevi,places,🔭,laboratory,planetarium,auditorium,draft
+attic,tavan arası,home,🏠,basement,cellar,balcony,draft
+chimney,baca,home,🧱,roof,gutter,fence,draft
+corridor,koridor,home,🚪,hallway,lobby,stairwell,draft
+blizzard,kar fırtınası,weather,🌨️,avalanche,hailstorm,drought,draft
+heatwave,sıcak hava dalgası,weather,🥵,humidity,frost,breeze,draft
+atmosphere,atmosfer,weather,🌍,climate,forecast,temperature,draft
+detour,alternatif yol,transport,↪️,intersection,overpass,roundabout,draft
+overpass,üst geçit,transport,🌉,tunnel,pavement,crosswalk,draft
+aircraft,hava aracı,transport,🛩️,helicopter,glider,spacecraft,draft
+modest,mütevazı,adjectives,,arrogant,ambitious,stubborn,draft
+clumsy,sakar,adjectives,,graceful,agile,careful,draft
+enthusiastic,hevesli,adjectives,,reluctant,indifferent,anxious,draft
+temporary,geçici,adjectives,,permanent,constant,eternal,draft
+appetizer,başlangıç yemeği,food,🥗,dessert,beverage,main course,draft
+seasoning,baharatlama,food,🧂,ingredient,flavoring,marinade,draft
+digestion,sindirim,food,🩺,nutrition,appetite,metabolism,draft
+prescription,reçete,health,📋,diagnosis,symptom,treatment,draft
+surgery,ameliyat,health,🏥,therapy,injection,checkup,draft
+insomnia,uykusuzluk,health,🥱,fatigue,migraine,vertigo,draft
+architect,mimar,jobs,📐,engineer,contractor,surveyor,draft
+accountant,muhasebeci,jobs,🧮,auditor,banker,economist,draft
+translator,çevirmen,jobs,🗣️,interpreter,editor,publisher,draft
+glacier,buzul,nature,🧊,iceberg,volcano,canyon,draft
+canyon,kanyon,nature,🏜️,valley,cliff,plateau,draft
+wildlife,yaban hayatı,nature,🦌,habitat,ecosystem,species,draft
+wardrobe,gardırop,clothes,👗,outfit,costume,uniform,draft
+accessory,aksesuar,clothes,👜,garment,fabric,pattern,draft
+software,yazılım,technology,💻,hardware,database,network,draft
+algorithm,algoritma,technology,⚙️,variable,function,protocol,draft
+colleague,iş arkadaşı,office,🤝,supervisor,client,intern,draft
+deadline,son teslim tarihi,office,⏳,schedule,agenda,milestone,draft
+tournament,turnuva,sports,🏅,championship,league,qualifier,draft
+spectator,seyirci,sports,👏,commentator,sponsor,opponent,draft
+endurance,dayanıklılık,sports,🏃‍♂️,flexibility,agility,strength,draft
+volunteer,gönüllü,jobs,🙋,intern,consultant,applicant,draft
