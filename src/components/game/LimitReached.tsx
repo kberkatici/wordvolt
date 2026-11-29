@@ -37,7 +37,7 @@ export function LimitReached({ limit, isGuest }: Props) {
             <ul className="mt-3 flex flex-col gap-3">
               {benefits.map((text) => (
                 <li key={text} className="flex items-center gap-2.5">
-                  <CheckIcon size={22} className="shrink-0 text-correct" /> 
+                  <CheckIcon size={22} className="shrink-0 text-correct" />
                   <span className="text-[17px] font-bold">{text}</span>
                 </li>
               ))}
