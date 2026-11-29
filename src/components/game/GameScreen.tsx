@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GAME_CONFIG, type Level } from "@/config/game";
 import { initialLadder, nextLadder } from "@/lib/ladder";
+import { startRound } from "@/lib/plays";
 import { calculatePoints, comboMultiplier } from "@/lib/scoring";
 import { sounds } from "@/lib/sound";
 import { useSound } from "@/hooks/useSound";
@@ -13,6 +15,7 @@ import { Lives } from "./Lives";
 import { RoundSummary, type Mistake } from "./RoundSummary";
 
 type EndReason = "time" | "lives" | null;
+type Phase = "starting" | "playing" | "blocked" | "error";
 
 const LEVEL_NOTE_MS = 1600;
 
@@ -20,6 +23,14 @@ function formatTime(totalSeconds: number) {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+function CenteredMessage({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-4 px-5 text-center">
+      {children}
+    </main>
+  );
 }
 
 export function GameScreen() {
@@ -31,6 +42,13 @@ export function GameScreen() {
   } = GAME_CONFIG.round;
 
   const { enabled: soundOn, toggle: toggleSound, play } = useSound();
+
+  const [phase, setPhase] = useState<Phase>("starting");
+  const [playsLeft, setPlaysLeft] = useState<number | null>(null);
+  const [playsTotal, setPlaysTotal] = useState<number>(
+    GAME_CONFIG.plays.guestDaily
+  );
+  const startedRef = useRef(false);
 
   const [lives, setLives] = useState<number>(totalLives);
   const [score, setScore] = useState(0);
@@ -50,9 +68,31 @@ export function GameScreen() {
   const lowTime = timeLeft <= lowTimeSeconds;
   const comboVisible = combo >= 2;
 
-  useEffect(() => {
-    setEndAt(Date.now() + durationSeconds * 1000);
+  // Sunucudan tur başlatma izni ister; izin gelirse sayacı başlatır
+  const begin = useCallback(async () => {
+    setPhase("starting");
+    try {
+      const result = await startRound();
+      setPlaysTotal(result.limit);
+      setPlaysLeft(result.remaining);
+      if (!result.allowed) {
+        setPhase("blocked");
+        return;
+      }
+      setTimeLeft(durationSeconds);
+      setEndAt(Date.now() + durationSeconds * 1000);
+      setPhase("playing");
+    } catch {
+      setPhase("error");
+    }
   }, [durationSeconds]);
+
+  // Sayfa açılınca tur bir kez başlatılır (geliştirme modunda çift çalışmaya karşı korumalı)
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    void begin();
+  }, [begin]);
 
   useEffect(() => {
     if (endAt === null || ended) return;
@@ -74,7 +114,7 @@ export function GameScreen() {
     return () => clearTimeout(id);
   }, [levelNote]);
 
-    function handleAnswer({
+  function handleAnswer({
     correct,
     answerMs,
     level: answeredLevel,
@@ -86,7 +126,6 @@ export function GameScreen() {
     const warmupDone = correctCount + wrongCount >= warmupQuestions;
     const nextState = nextLadder(ladder, correct, warmupDone);
     setLadder(nextState);
-    // Hata ayıklamak için açabilirsin: console.log("ladder", nextState);
 
     const leveledUp = nextState.levelIndex > ladder.levelIndex;
     const leveledDown = nextState.levelIndex < ladder.levelIndex;
@@ -147,9 +186,9 @@ export function GameScreen() {
     setBestCombo(0);
     setBestLevel(null);
     setMistakes([]);
-    setTimeLeft(durationSeconds);
-    setEndAt(Date.now() + durationSeconds * 1000);
+    setEndAt(null);
     setEndReason(null);
+    void begin(); // yeni tur = yeni hak harcar
   }
 
   if (endReason !== null) {
@@ -162,10 +201,55 @@ export function GameScreen() {
         bestLevel={bestLevel}
         bestCombo={bestCombo}
         mistakes={mistakes}
-        playsLeft={1}
-        playsTotal={GAME_CONFIG.plays.guestDaily}
+        playsLeft={playsLeft ?? 0}
+        playsTotal={playsTotal}
         onRestart={restart}
       />
+    );
+  }
+
+  if (phase === "starting") {
+    return (
+      <CenteredMessage>
+        <p role="status" aria-busy="true" className="text-lg font-bold text-body">
+          Hazırlanıyor...
+        </p>
+      </CenteredMessage>
+    );
+  }
+
+  if (phase === "blocked") {
+    return (
+      <CenteredMessage>
+        <h1 className="text-3xl font-black">Bugünlük harikaydın!</h1>
+        <p className="text-base font-semibold text-body">
+          Bugünkü haklarını kullandın. Yarın yeniden oynayabilirsin.
+        </p>
+        <Link
+          href="/"
+          className="flex h-[60px] w-full items-center justify-center rounded-[20px] bg-brand text-[22px] font-black text-white"
+        >
+          Ana sayfa
+        </Link>
+      </CenteredMessage>
+    );
+  }
+
+  if (phase === "error") {
+    return (
+      <CenteredMessage>
+        <h1 className="text-3xl font-black">Bağlantı sorunu</h1>
+        <p className="text-base font-semibold text-body">
+          Hak bilgisi alınamadı. İnternet bağlantını kontrol edip tekrar dene.
+        </p>
+        <button
+          type="button"
+          onClick={() => void begin()}
+          className="h-[60px] w-full rounded-[20px] bg-brand text-[22px] font-black text-white"
+        >
+          Tekrar dene
+        </button>
+      </CenteredMessage>
     );
   }
 
@@ -241,7 +325,11 @@ export function GameScreen() {
       />
 
       <footer className="mt-auto flex h-11 items-center gap-2.5">
-        <DailyPlays remaining={2} total={3} label="Günlük hak" />
+        <DailyPlays
+          remaining={playsLeft ?? 0}
+          total={playsTotal}
+          label="Günlük hak"
+        />
         <button
           type="button"
           onClick={toggleSound}
