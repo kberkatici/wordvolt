@@ -46,3 +46,9 @@ export async function startRound(): Promise<StartRoundResult> {
     remaining: data.remaining,
   };
 }
+
+export async function getIsGuest(): Promise<boolean> {
+  await ensureSession();
+  const { data } = await createClient().auth.getSession();
+  return data.session?.user.is_anonymous ?? true;
+}

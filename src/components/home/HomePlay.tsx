@@ -41,11 +41,10 @@ export function HomePlay() {
         </button>
       ) : (
         <Link
-          href="/oyun"
-          className={`${BUTTON} bg-brand text-white focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ink`}
+          href="/haklar-bitti"
+          className={`${BUTTON} bg-track text-ink focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ink`}
         >
-          <PlayIcon />
-          Oyna
+          Bugünlük hakların bitti
         </Link>
       )}
 
@@ -55,7 +54,7 @@ export function HomePlay() {
           total={status.limit}
           label={
             status.remaining === 0
-              ? "Bugünlük hakların bitti"
+              ? "Yarın yine gel"
               : `Bugün ${status.remaining} hakkın var`
           }
         />

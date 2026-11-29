@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GAME_CONFIG, type Level } from "@/config/game";
 import { initialLadder, nextLadder } from "@/lib/ladder";
-import { startRound } from "@/lib/plays";
+import { getIsGuest, startRound } from "@/lib/plays";
+import { LimitReached } from "./LimitReached";
 import { calculatePoints, comboMultiplier } from "@/lib/scoring";
 import { sounds } from "@/lib/sound";
 import { useSound } from "@/hooks/useSound";
@@ -49,7 +50,7 @@ export function GameScreen() {
     GAME_CONFIG.plays.guestDaily
   );
   const startedRef = useRef(false);
-
+  const [isGuest, setIsGuest] = useState(true);
   const [lives, setLives] = useState<number>(totalLives);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -75,7 +76,8 @@ export function GameScreen() {
       const result = await startRound();
       setPlaysTotal(result.limit);
       setPlaysLeft(result.remaining);
-      if (!result.allowed) {
+            if (!result.allowed) {
+        setIsGuest(await getIsGuest());
         setPhase("blocked");
         return;
       }
@@ -218,21 +220,8 @@ export function GameScreen() {
     );
   }
 
-  if (phase === "blocked") {
-    return (
-      <CenteredMessage>
-        <h1 className="text-3xl font-black">Bugünlük harikaydın!</h1>
-        <p className="text-base font-semibold text-body">
-          Bugünkü haklarını kullandın. Yarın yeniden oynayabilirsin.
-        </p>
-        <Link
-          href="/"
-          className="flex h-[60px] w-full items-center justify-center rounded-[20px] bg-brand text-[22px] font-black text-white"
-        >
-          Ana sayfa
-        </Link>
-      </CenteredMessage>
-    );
+    if (phase === "blocked") {
+    return <LimitReached limit={playsTotal} isGuest={isGuest} />;
   }
 
   if (phase === "error") {
